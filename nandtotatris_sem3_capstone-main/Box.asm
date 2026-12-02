@@ -1,70 +1,72 @@
-// =============================================================================
-// NAND TO TETRIS CAPSTONE - K-32 PERSONALIZED APPLICATION
-// Interactive 16 x 20 rectangle controlled by keyboard input
-// Student: Bhavishya Makhija | Roll Number: 2501010332
-//
-// PERSONAL PARAMETER CALCULATIONS
-// K = last two digits of roll number = 32
-// K mod 3 = 2 -> Duplicate-label diagnostics in the two-pass assembler
-// K mod 4 = 0 -> (K mod 4)+1 = 1 word per row = 16 pixels
-//
-// DISPLAY GEOMETRY
-// Start row = K = 32; height = 20 rows (rows 32..51)
-// Width = 16 * ((K mod 4)+1) = 16 pixels
-// Start address = SCREEN + 32*K = 16384 + 1024 = 17408
-// Last row base = SCREEN + 32*(K+19) = 16384 + 1632 = 18016
-//
-// BEHAVIOUR
-// While any key is pressed, draw the rectangle black (-1).
-// When no key is pressed, erase it (0).
-// =============================================================================
+// Box.asm
+// Student: Jiya Sinha | Roll No: 2501010150 | K = 50
+// Starts at row 50, 20 rows tall (rows 50..69).
+// Width = 16 * ((50 mod 4) + 1) = 48 pixels = 3 words.
+// First word address = SCREEN + 32*50 = 16384 + 1600 = 17984.
+// Any key pressed -> black; no key -> white (disappears).
 
-(MAIN_LOOP)
+(MAIN)
     @KBD
     D=M
-    @KEY_PRESSED
+    @PRESSED
     D;JNE
 
-(KEY_RELEASED)
     @color
     M=0
-    @DRAW_RECTANGLE
+    @DRAW
     0;JMP
 
-(KEY_PRESSED)
+(PRESSED)
     @color
     M=-1
 
-(DRAW_RECTANGLE)
-    // Initialize the first screen word at row K=32.
-    @17408
+(DRAW)
+    @SCREEN
     D=A
-    @row_addr
+    @1600
+    D=D+A
+    @addr
     M=D
-
     @20
     D=A
-    @rows_left
+    @rows
     M=D
 
-(ROW_LOOP)
-    @rows_left
-    D=M
-    @MAIN_LOOP
-    D;JLE
-
+(ROW)
     @color
     D=M
-    @row_addr
+    @addr
     A=M
-    M=D                 // One 16-pixel word per row (K mod 4 = 0)
+    M=D
 
-    @32
+    @addr
+    M=M+1
+    @color
+    D=M
+    @addr
+    A=M
+    M=D
+
+    @addr
+    M=M+1
+    @color
+    D=M
+    @addr
+    A=M
+    M=D
+
+    @addr
+    M=M+1
+    @29
     D=A
-    @row_addr
-    M=D+M               // Advance one screen row (32 words)
+    @addr
+    M=D+M
 
-    @rows_left
+    @rows
     M=M-1
-    @ROW_LOOP
+    D=M
+    @ROW
+    D;JGT
+
+    @MAIN
     0;JMP
