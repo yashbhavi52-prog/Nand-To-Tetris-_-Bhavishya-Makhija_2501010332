@@ -1,5 +1,5 @@
 // Box.asm
-// Student: Jiya Sinha | Roll No: 2501010150 | K = 50
+// Student: Bhavishya Makhija | Roll No: 2501010332 | K = 32
 // Starts at row 50, 20 rows tall (rows 50..69).
 // Width = 16 * ((50 mod 4) + 1) = 48 pixels = 3 words.
 // First word address = SCREEN + 32*50 = 16384 + 1600 = 17984.
